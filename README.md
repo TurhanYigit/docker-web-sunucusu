@@ -49,7 +49,7 @@ CMD ["./server"]
 * **HTTP İstek Testi (`Invoke-WebRequest -Uri http://localhost:8080`):** `StatusCode : 200`, `StatusDescription : OK`, `RawContentLength : 250` ve beklenen HTML gövdesi alındı.
 * **Tarayıcı Doğrulaması (`localhost:8080` — Microsoft Edge):** "Merhaba! Docker Konteyneri Basariyla Calisiyor." başlığı ve açıklama metni görüntülendi (Opera'da açılmayan sayfa Edge üzerinden doğrulandı; PowerShell'de `curl` yerine `Invoke-WebRequest` kullanıldı).
 
-![localhost:8080 Tarayıcı Test Ekran Görüntüsü](ekran-goruntusu.png)
+
 
 ## 4. Sonuç ve Değerlendirme
 
