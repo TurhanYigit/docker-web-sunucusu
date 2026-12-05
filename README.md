@@ -77,7 +77,7 @@ CMD ["./server"]
 | Test Adımı / Komut | Gözlemlenen Çıktı / Bulgu | Durum |
 | :--- | :--- | :--- |
 | `docker build -t basit-web-sunucusu .` | 11 aşamalı derleme tamamlandı; `basit-web-sunucusu:latest` imajı oluşturuldu. | Başarılı |
-| `docker run` & `docker ps -a` | `web-test-konteyner` (`241372da4f9c`) konteyneri `Up` durumda ve `0.0.0.0:8080->8080/tcp` port eşlemesiyle çalışıyor. | Başarılı |
+| `docker run` ve `docker ps -a` | `web-test-konteyner` (`241372da4f9c`) konteyneri `Up` durumda ve `0.0.0.0:8080->8080/tcp` port eşlemesiyle çalışıyor. | Başarılı |
 | `docker logs web-test-konteyner` | `Sunucu http://0.0.0.0:8080 adresinde baslatildi...` ve gelen istek kayıtları (`Yeni istek alindi (160 byte)`, `Yeni istek alindi (707 byte)`) görüntülendi. | Başarılı |
 | `Invoke-WebRequest -Uri http://localhost:8080` | `StatusCode : 200`, `StatusDescription : OK`, `RawContentLength : 250` ve beklenen HTML gövdesi döndü. | Başarılı |
 | Tarayıcı (`localhost:8080` — Microsoft Edge) | "Merhaba! Docker Konteyneri Basariyla Calisiyor." başlığı ve açıklama metni tarayıcıda görüntülendi (Opera tarayıcısında açılmayan sayfa Edge üzerinden doğrulandı). | Başarılı |
@@ -93,6 +93,12 @@ CMD ["./server"]
 - **Kalıcı Depolama (Volume) Eksikliği:** Konteyner logları standart çıktıya yazılmakta olup kalıcı harici bir Docker volume veya dosya kaydı yapılandırılmamıştır.
 - **Şifresiz HTTP Protokolü ve Statik İçerik:** Sunucu yalnızca HTTP/1.1 üzerinden sabit bir HTML yanıtı döndürmekte; HTTPS/TLS veya dinamik yönlendirme içermemektedir.
 
+### Çıkarımlar
+1. **Ortam Bağımsızlığı ve İzolasyon:** Windows üzerinde yerel olarak bulunmayan Linux soket kütüphaneleri (`<netinet/in.h>`, `<sys/socket.h>`) ve `g++` derleyicisi, `Dockerfile` aracılığıyla `ubuntu:22.04` konteyneri içinde izole ve tekrarlanabilir biçimde çalıştırılabilmiştir.
+2. **Port Yönlendirme ve Test Edilebilirlik:** `-p 8080:8080` port eşlemesi sayesinde konteyner içindeki sunucuya ana makineden hem HTTP istemcisi (`Invoke-WebRequest`) hem de web tarayıcısı üzerinden erişilip loglarla doğrulanabilmiştir.
+```[cite: 5, 6, 7, 8]
+
+`README.md` içinde `Web Sunucusu Kaynak Kodu (server.cpp)` satırından itibaren alt kısımda tekrarlanan ve kod kutusu içinde kalmış satırları silip yerine yukarıdaki metni yapıştırdığında tüm rapor tek parça ve düzgün biçimlenmiş olarak görünür[cite: 6, 7, 8].
 ### Çıkarımlar
 1. **Ortam Bağımsızlığı ve İzolasyon:** Windows üzerinde yerel olarak bulunmayan Linux soket kütüphaneleri (`<netinet/in.h>`, `<sys/socket.h>`) ve `g++` derleyicisi, `Dockerfile` aracılığıyla `ubuntu:22.04` konteyneri içinde izole ve tekrarlanabilir biçimde çalıştırılabilmiştir.
 2. **Port Yönlendirme ve Test Edilebilirlik:** `-p 8080:8080` port eşlemesi sayesinde konteyner içindeki sunucuya ana makineden hem HTTP istemcisi (`Invoke-WebRequest`) hem de web tarayıcısı üzerinden erişilip loglarla doğrulanabilmiştir.
